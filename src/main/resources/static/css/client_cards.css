@@ -1,0 +1,71 @@
+/* Таблиця карток */
+.styled-table {
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+    width: 100%;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.styled-table th, .styled-table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+    color: #0d47a1;
+}
+.styled-table th {
+    background-color: #bbdefb;
+    font-weight: bold;
+}
+.styled-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+.styled-table tr:hover {
+    background-color: #e3f2fd;
+}
+
+/* Кнопка блокування */
+.btn-block-card {
+    background-color: #e53935;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.btn-block-card:hover { background-color: #c62828; }
+
+.text-muted { color: #888; }
+
+/* Модальне вікно */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(13, 71, 161, 0.6);
+}
+.modal-content {
+    background-color: #fff;
+    margin: 15% auto;
+    padding: 20px;
+    border-radius: 8px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    color: #0d47a1;
+}
+.close {
+    float: right;
+    font-size: 20px;
+    cursor: pointer;
+    color: #e53935;
+}
+.close:hover { color: #c62828; }
+

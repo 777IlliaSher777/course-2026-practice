@@ -1,0 +1,115 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #e3f2fd 0%, #bbdefb 100%);
+    margin: 0;
+    padding: 0;
+}
+
+/* Хедер */
+.header {
+    background-color: #0d47a1;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.icon {
+    font-family: "Segoe UI Symbol", "Arial Unicode MS", sans-serif;
+    margin-right: 8px;
+}
+
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Основний блок */
+.main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 160px);
+}
+
+.register-box {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    width: 400px;
+    text-align: center;
+}
+
+.register-box h1 {
+    color: #0d47a1;
+    margin-bottom: 20px;
+}
+
+.back-link {
+    display: block;
+    text-align: left;
+    margin-bottom: 15px;
+    color: #1e88e5;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* Поля вводу */
+label {
+    display: block;
+    text-align: left;
+    margin-top: 10px;
+    font-weight: bold;
+    color: #333;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Повідомлення про помилку */
+.error-message {
+    margin-top: 8px;
+    font-size: 14px;
+    color: red;
+    text-align: left;
+}
+
+/* Кнопка */
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background-color: #1e88e5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.btn-login:hover {
+    background-color: #1565c0;
+}
+
+/* Футер */
+.footer {
+    background-color: #0d47a1;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    margin-top: 26px;
+}

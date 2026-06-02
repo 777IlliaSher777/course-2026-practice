@@ -1,0 +1,376 @@
+:root{
+    /* Исправленные значения для сдвига и цветов */
+    --content-offset: -140%;  /* -12px /* отрицательное — сдвигает контент влево; положительное — вправо */
+    --date-offset: -80%;      /* -8px /* сдвиг для колонки даты */
+    --amount-offset: 0%;    /* -55px  /* сдвиг для суммы по умолчанию */
+    --content-color: #455a64;
+    --date-color: #666;
+    --amount-color-in: #28a745;
+    --amount-color-out: #000000;
+    --amount-color-pay: #ff8c00;
+}
+
+/* Базовые стили страницы */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e3f2fd;
+    margin: 0;
+    display: flex;
+    color: #0d47a1;
+}
+
+/* Ліва панель */
+.sidebar {
+    width: 220px;
+    background-color: #0d47a1;
+    color: white;
+    padding: 20px;
+    min-height: 100vh;
+    flex-shrink: 0;
+}
+.sidebar h2 {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+.sidebar li {
+    margin: 10px 0;
+}
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+.sidebar a:hover {
+    text-decoration: underline;
+}
+
+/* Основна частина */
+.main-content {
+    flex: 1;
+    min-height: 100vh;
+    overflow-y: auto;
+    padding: 20px 40px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    background-color: white;
+}
+
+/* Заголовок */
+.header h1 {
+    margin: 0;
+    color: #0d47a1;
+}
+.header p {
+    color: #1565c0;
+}
+
+/* Горизонтальна стрічка карток */
+.cards-wrapper {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 20px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    box-sizing: border-box;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.cards-wrapper::-webkit-scrollbar {
+    display: none;
+}
+
+/* Картка */
+.card {
+    flex: 0 0 auto;
+    width: 320px;
+    aspect-ratio: 1.586;
+    position: relative;
+    border-radius: 12px;
+    background-color: #f0f0f0;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 15px;
+    color: #000;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Порожня картка для створення */
+.card.add-card {
+    width: 320px;
+    height: 200px;
+    background-color: #e0e0e0;
+    border: 2px dashed #aaa;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    order: 999;
+}
+.card.add-card .plus {
+    font-size: 48px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Металевий стиль для тексту картки */
+.card-number, .expiry, .balance {
+    font-family: 'OCR A Extended', 'OCR A', monospace;
+    font-weight: bold;
+    background: linear-gradient(
+            180deg,
+            #7a7a7a 0%,
+            #eeeeee 30%,
+            #ffffff 45%,
+            #666666 50%,
+            #888888 60%,
+            #dddddd 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter:
+            drop-shadow(0.5px 0.5px 0px #ffffff)
+            drop-shadow(-1px -1px 1px rgba(255,255,255,0.5))
+            drop-shadow(1.5px 1.5px 2px rgba(0,0,0,0.7));
+    display: block;
+    position: relative;
+}
+.card-number {
+    font-size: 22px;
+    letter-spacing: 3px;
+    text-align: center;
+    margin-top: 80px;
+}
+.expiry {
+    position: absolute;
+    top: 125px;
+    left: 30px;
+    font-size: 16px;
+    text-align: left;
+}
+.balance {
+    font-size: 18px;
+    letter-spacing: 2px;
+    position: absolute;
+    top: 165px;
+    left: 55px;
+}
+
+/* Кнопки */
+.actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+.btn-primary {
+    flex: 1;
+    background-color: #1e88e5;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 15px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.btn-primary:hover {
+    background-color: #1565c0;
+}
+
+/* --- Точная сетка для истории транзакций --- */
+.transactions {
+    margin-top: 15px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.08);
+    /* Для варианта A (сохранить вид 2K на меньших экранах) можно раскомментировать min-width:
+       min-width: 2560px; overflow-x: auto; */
+}
+
+/* Список */
+/* Быстрое CSS-решение: визуально переворачиваем список, чтобы новые элементы (append) отображались сверху */
+.transactions-list,
+.transactions ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column-reverse; /* последний элемент в DOM будет отображаться первым */
+    gap: 0;
+}
+
+/* Рекомендуется задавать отступы между строками через margin */
+.transaction-row,
+.transactions li {
+    margin: 1px 0;
+}
+
+/* Рядок: 4 колонки
+   1) type (гибкий, левый)
+   2) content (фиксированная ширина)
+   3) date (фиксированная ширина)
+   4) amount (фиксированная ширина, правый край) */
+.transactions li {
+    display: grid;
+    grid-template-columns: minmax(120px, 1fr) 240px 200px 140px;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    box-sizing: border-box;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* 1) Тип — прижат влево */
+.transactions .type {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    color: #000;            /* перекрываем наследование */
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 6px;
+    justify-self: start;
+}
+
+/* 2) Контент — отдельная колонка; сдвиг управляется переменной --content-offset */
+.transactions .content-col {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;   /* содержимое внутри колонки прижато влево */
+    color: var(--content-color);
+    font-weight: 700;
+    font-size: 15px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding: 0 6px;
+    transform: translateX(var(--content-offset, -12px));
+    transition: transform .12s ease;
+    justify-self: start;
+}
+
+/* 3) Дата — моноширинный шрифт; сдвиг управляется переменной --date-offset */
+.transactions .date {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    font-family: "Roboto Mono", "Courier New", monospace;
+    color: var(--date-color);
+    font-weight: 700;
+    font-size: 15px;
+    white-space: nowrap;
+    transform: translateX(var(--date-offset, -8px));
+    transition: transform .12s ease;
+    justify-self: start;
+}
+
+/* 4) Сумма — прижата вправо, табличные цифры для ровного выравнивания */
+.transactions .amount {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;        /* прижать содержимое к правому краю ячейки */
+    transform: translateX(var(--amount-offset, 0px)); /* сдвиг влево/вправо */
+    transition: transform .12s ease;
+    font-weight: 800;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-variant-numeric: tabular-nums;
+    padding-left: 6px;
+}
+
+.transactions .content-col.iban {
+    transform: translateX(-187%); /* -12px /* або інше значення, яке вирівнює */
+}
+
+.transactions .content-col.goods {
+    transform: translateX(-145%); /* -12px /* підібрати значення під макет */
+}
+
+/* Цвета сумм */
+.transactions .amount.green { color: var(--amount-color-in); }
+.transactions .amount.black { color: var(--amount-color-out); }
+.transactions .amount.orange { color: var(--amount-color-pay); }
+
+/* Цвет типа по значению (если добавляешь класс в шаблоне) */
+.transactions .type.надходження,
+.transactions .type.НАДХОДЖЕННЯ { color: var(--amount-color-in) !important; }
+.transactions .type.списання,
+.transactions .type.СПИСАННЯ { color: var(--amount-color-out) !important; }
+.transactions .type.оплата,
+.transactions .type.ОПЛАТА { color: var(--amount-color-pay) !important; }
+
+/* Ссылки внутри списка не должны менять цвет */
+.transactions a { color: inherit; text-decoration: none; }
+
+/* Посилання "Дивитися всі" */
+.view-all {
+    display: block;
+    text-align: right;
+    color: #1e88e5;
+    text-decoration: none;
+    margin-top: 10px;
+}
+.view-all:hover {
+    text-decoration: underline;
+}
+
+/* Профіль справа */
+.profile {
+    width: 250px;
+    background-color: #bbdefb;
+    padding: 20px;
+    flex-shrink: 0;
+    min-height: 100vh;
+}
+.profile-box {
+    text-align: center;
+}
+
+/* Футер */
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #0d47a1;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 14px;
+}
+
+/* Адаптив: уменьшаем фиксированные колонки и разрешаем перенос контента */
+@media (max-width: 1100px) {
+    .transactions li { grid-template-columns: minmax(100px, 1fr) 200px 160px 120px; gap: 10px; }
+}
+@media (max-width: 800px) {
+    .transactions li { grid-template-columns: 1fr 160px 140px 100px; gap: 6px; }
+    .transactions .content-col {
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+}

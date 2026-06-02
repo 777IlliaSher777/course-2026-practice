@@ -1,0 +1,453 @@
+/* Базове модальне вікно */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+/* Показ модалки */
+.modal[aria-hidden="false"] {
+    display: flex;
+}
+
+/* Контент */
+.modal-content {
+    background-color: #fff;
+    padding: 16px;
+    border-radius: 8px;
+    width: 380px;
+    max-width: calc(100% - 32px);
+    box-shadow: 0 0 15px rgba(0,0,0,0.25);
+    animation: fadeIn 0.3s ease;
+    position: absolute; /* дозволяє задавати координати */
+    box-sizing: border-box;
+}
+
+#iban-modal .modal-content,
+#transferModal .modal-content,
+#createCardModal .modal-content,
+#paymentsGoodsModal .modal-content {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* точне центрування */
+}
+
+/* Заголовок */
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    text-align: center;
+    color: #0d47a1;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Поля вводу */
+.modal-content label {
+    display: block;
+    margin-top: 10px;
+    font-weight: normal;
+    font-size: 15px;
+}
+
+#iban-modal .label-title {
+    font-size: 16px;
+    font-weight: 550;   /* напівжирний */
+    color: #0d47a1;     /* той самий синій, як у h2 */
+    display: block;
+    margin-bottom: 6px;
+}
+
+.modal-content input,
+.modal-content select,
+.modal-content textarea {
+    width: 100%;
+    padding: 7px;
+    margin-top: 4px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 13px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+    background: #fff;
+    color: #111;
+}
+.modal-content textarea { resize: vertical; min-height: 80px; }
+.modal-content input:focus,
+.modal-content select:focus,
+.modal-content textarea:focus {
+    border-color: #1e88e5;
+    outline: none;
+}
+
+/* Повідомлення про помилки */
+.error-message {
+    color: #b00020;
+    font-size: 12px;
+    margin-top: 6px;
+    display: block;
+}
+
+/* Рядок для типу картки та валюти */
+.form-row.flex {
+    display: flex;
+    gap: 8px;
+}
+#cardType { flex: 1; }
+#currency { flex: 1; }
+
+/* Кнопка "Поповнити свою карту" */
+#ownCardBtn {
+    display: block;
+    width: 100%;
+    margin: 12px auto;
+    background-color: #43a047; /* зелена */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    text-align: center;
+}
+#ownCardBtn:hover { background-color: #2e7d32; }
+
+/* Контейнер */
+.payment-container {
+    display: flex;
+    gap: 20px;
+}
+
+/* Прямокутне вікно для Оплата товарів та послуг */
+#paymentsGoodsModal .modal-content {
+    width: 800px;        /* ширина */
+    height: auto;        /* висота під контент */
+    max-height: 90vh;    /* обмеження по висоті екрану */
+    overflow-y: auto;    /* прокрутка якщо контент виходить за межі */
+}
+
+/* Ліва панель категорій */
+.categories {
+    flex: 1;
+}
+
+.categories h3 {
+    text-align: center;
+}
+
+.category-group { margin-bottom: 20px; }
+.category-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+    text-align: center;
+    color: #0d47a1;
+}
+.category-list {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Плитки магазинів */
+.tile {
+    width: 80px;
+    height: 80px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: #fff;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.tile img {
+    max-width: 70%;
+    max-height: 70%;
+}
+.tile:hover {
+    border-color: #1e88e5;
+    transform: scale(1.05);
+}
+.tile.active {
+    border-color: #1e88e5;
+    box-shadow: 0 0 6px rgba(30,136,229,0.6);
+}
+
+/* Права панель форми */
+.form-panel { flex: 1; }
+.form-panel label {
+    display: block;
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 700;
+}
+.form-panel input,
+.form-panel select {
+    width: 100%;
+    padding: 7px;
+    margin-top: 4px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 13px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+}
+.form-panel input:focus,
+.form-panel select:focus {
+    border-color: #1e88e5;
+    outline: none;
+}
+
+/* Блок комісії */
+.fee-row,
+.commission-box {
+    margin-top: 12px;
+    padding: 10px;
+    background-color: #f1f8e9;
+    border: 1px solid #c8e6c9;
+    border-radius: 5px;
+    font-size: 13px;
+    color: #2e7d32;
+}
+.fee-row div,
+.commission-box p {
+    margin: 4px 0;
+    font-weight: bold;
+}
+
+.fee-row span,.fee-row strong, #fee-value, #total-value {
+    font-weight: 900; /* робимо жирним */
+}
+
+/* Кнопки */
+.button-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+.button-row button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    text-align: center;
+    transition: background-color 0.2s ease;
+}
+.button-row .btn-primary {
+    background-color: #1e88e5;
+    color: white;
+}
+.button-row .btn-primary:hover { background-color: #1565c0; }
+.button-row .cancel {
+    background-color: #e53935;
+    color: white;
+}
+.button-row .cancel:hover { background-color: #c62828; }
+
+/* Disabled */
+.button-row .btn-primary:disabled,
+.button-row button[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Базове модальне вікно */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+.modal[aria-hidden="false"] { display: flex; }
+
+/* Контент */
+.modal-content {
+    background-color: #fff;
+    padding: 16px;
+    border-radius: 8px;
+    width: 380px;
+    max-width: calc(100% - 32px);
+    box-shadow: 0 0 15px rgba(0,0,0,0.25);
+    animation: fadeIn 0.3s ease;
+    position: absolute;
+    box-sizing: border-box;
+}
+
+/* Центрування для всіх модалок */
+#supportModal .modal-content,
+#iban-modal .modal-content,
+#transferModal .modal-content,
+#createCardModal .modal-content,
+#paymentsGoodsModal .modal-content {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Жирніші підписи */
+#supportModal label {
+    font-weight: 600;   /* напівжирний */
+    font-size: 15px;
+    color: #0d47a1;     /* той самий синій, як у заголовку */
+}
+
+/* Заголовок */
+.modal-content h2 {
+    margin: 0 0 16px 0;
+    text-align: center;
+    color: #0d47a1;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Поля вводу */
+.modal-content label {
+    display: block;
+    margin-top: 10px;
+    font-size: 15px;
+}
+.modal-content input,
+.modal-content select,
+.modal-content textarea {
+    width: 100%;
+    padding: 7px;
+    margin-top: 4px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 13px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+}
+.modal-content input:focus,
+.modal-content select:focus,
+.modal-content textarea:focus {
+    border-color: #1e88e5;
+    outline: none;
+}
+
+/* Кнопки */
+.button-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+.button-row .btn-primary {
+    background-color: #1e88e5;
+    color: white;
+}
+.button-row .btn-primary:hover { background-color: #1565c0; }
+.button-row .cancel {
+    background-color: #e53935;
+    color: white;
+}
+.button-row .cancel:hover { background-color: #c62828; }
+
+/* Специфічні стилі для Оплата товарів */
+#paymentsGoodsModal .modal-content {
+    width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* Затемнення */
+
+.success-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    background: rgba(0,0,0,0.45);
+
+    justify-content: center;
+    align-items: center;
+}
+
+/* Вікно */
+
+.success-modal-content {
+    width: 420px;
+    max-width: 90%;
+
+    background: #ffffff;
+
+    border-radius: 16px;
+
+    padding: 30px;
+
+    text-align: center;
+
+    box-shadow:
+            0 10px 30px rgba(0,0,0,0.2);
+
+    animation: successModalShow 0.25s ease;
+}
+
+/* Галочка */
+
+.success-modal-icon {
+    width: 80px;
+    height: 80px;
+
+    margin: 0 auto 20px;
+
+    border-radius: 50%;
+
+    background: #22c55e;
+
+    color: white;
+
+    font-size: 42px;
+    font-weight: bold;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Кнопка */
+
+.success-modal-btn {
+    margin-top: 20px;
+
+    padding: 10px 30px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #22c55e;
+    color: white;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.success-modal-btn:hover {
+    background: #16a34a;
+}
+
+@keyframes successModalShow {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
