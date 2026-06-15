@@ -8,7 +8,7 @@ public class PasswordGenerator {
         PasswordEncoder encoder = new BCryptPasswordEncoder();
 
         // Паролі для двох адміністраторів
-        String admin1Password = "admin123";
+        String admin1Password = "Muzy4949";
         String admin2Password = "admin456";
 
         String hash1 = encoder.encode(admin1Password);

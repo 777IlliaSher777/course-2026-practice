@@ -4,12 +4,12 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class Course2026PracticeApplication {
+public class Main {
 
     public static void main(String[] args) {
 
         SpringApplication.run(
-                Course2026PracticeApplication.class,
+                Main.class,
                 args
         );
     }
