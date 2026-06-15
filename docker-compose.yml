@@ -1,0 +1,24 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: course-2026-practice
+      DB_USER: root
+      DB_PASSWORD: Merkaba
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8
+    environment:
+      MYSQL_DATABASE: course-2026-practice
+      MYSQL_ROOT_PASSWORD: Merkaba
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+volumes:
+  mysql-data:
